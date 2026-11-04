@@ -1,0 +1,300 @@
+/* 
+   ========================================
+    V L E N T A R ' S   C I P H E R   v2.4
+   ========================================
+   Styles CSS
+*/
+
+:root {
+    --bg-color: #200000;
+
+    --card-bg: #172442;
+    --card-border: #24355d;
+
+    --input-bg: #07040e;
+    --input-border: #1f143d;
+
+    --primary-accent: #a855f7;
+    --emerald-accent: #00bb7c;
+
+    --text-primary: #ffffff;
+    --text-muted: #8b7aa8;
+    --text-placeholder: #524373;
+
+    --error-bg: rgba(244, 63, 94, 0.1);
+    --error-border: #f43f5e;
+}
+
+
+/* Main */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Algerian', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 1350px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+@media (max-width: 700px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Cards */
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.card-head-header {
+    color: goldenrod;
+    font-size: 2rem;
+    font-weight: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Typography & Form Elements */
+.label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.label-result {
+    color: var(--emerald-accent);
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 0.5fr 1.3fr 0.9fr;
+    gap: 0.75rem;
+}
+
+textarea, input, select {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 0.85rem;
+    padding: 0.85rem 1rem;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+textarea {
+    resize: none;
+    height: 170px;
+}
+
+textarea::placeholder, input::placeholder {
+    color: var(--text-placeholder);
+}
+
+textarea:focus, input:focus, select:focus {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 15px -3px rgba(168, 85, 247, 0.3);
+}
+
+.result-textarea {
+    color: var(--emerald-accent);
+    height: 350px;
+}
+
+/* Button "Swap" */
+
+.btn-swap {
+    background-color: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: var(--primary-accent);
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.15);
+    transition: all 0.2s ease;
+}
+
+.btn-swap:hover {
+    background-color: rgba(168, 85, 247, 0.3);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+}
+
+.btn-swap:active {
+    transform: translateY(0);
+}
+
+
+/* Button "Copy" */
+
+.btn-copy {
+    background: #067ed4;
+    border: none;
+    color: #040914;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-copy:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-copy:active {
+    transform: translateY(0);
+}
+
+
+/* Button "Key copy" */
+
+.btn-key-copy {
+    background: #067ed4;
+    border: none;
+    color: #040914;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-key-copy:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-key-copy:active {
+    transform: translateY(0);
+}
+
+
+/* Others */
+
+#modeBox {
+    background:#ff1173;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--input-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 4px;
+}
+
+
+/* Selector */
+
+.clickable-selector {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 0.85rem;
+    padding: 0.85rem 1rem;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48.5px;
+    transition: all 0.2s ease-in-out;
+}
+
+.clickable-selector:hover {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 15px -3px rgba(168, 85, 247, 0.3);
+}
+
+
+/* Error Banner */
+
+.error-banner {
+    grid-column: 1 / -1;
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: 0.85rem;
+    padding: 0.85rem 1rem;
+    color: #fca5a5;
+    font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    display: none;
+}

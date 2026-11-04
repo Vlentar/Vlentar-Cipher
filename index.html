@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vlentar's Cipher</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="icon.png">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Left-side -->
+        <div class="card">
+            <!-- Main title -->
+            <div class="card-head-header" style="margin-bottom: 1.5rem;">Vlentar's Cipher</div>
+
+            <!-- Main title -->
+            <div class="form-group">
+                <label class="label" for="inputText">Message</label>
+                <textarea id="inputText" placeholder="Input open or cipher text..." oninput="runCipher()"></textarea>
+            </div>
+    
+            <div class="form-row">
+            <!-- Key -->
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <label class="label" for="secretKey" style="margin-bottom: 0;">Key</label>
+                    <button type="button" class="btn-swap" onclick="generateRandomKey()"
+                        style="padding: 0.15rem 0.4rem; font-size: 0.7rem;" title="Random key">
+                        <i class="fa-solid fa-dice"></i>
+                    </button>
+                </div>
+                <input type="text" id="secretKey" value="10022006" maxlength="8" oninput="runCipher()">
+            </div>
+    
+                <!-- Language -->
+                <div class="form-group">
+                    <div style="margin-bottom: 0.5rem;">
+                        <label class="label" style="margin-bottom: 0;">Language</label>
+                    </div>
+                        <input type="hidden" id="langSelect" value="UKR">
+                    <div id="langBox" class="clickable-selector" onclick="langChanger()">Українська (UKR)</div>
+                </div>
+    
+                <!-- Mode (ENG / UKR) -->
+                <div class="form-group">
+                    <div style="margin-bottom: 0.5rem;">
+                        <label class="label" style="margin-bottom: 0;">Mode</label>
+                    </div>
+                    <input type="hidden" id="modeSelect" value="E">
+                    <div id="modeBox" class="clickable-selector" onclick="modeChanger()">Encrypt (E)</div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Right-side -->
+        <div class="card">
+            <div class="card-header"
+                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                <label class="label label-result" for="outputText" style="margin-bottom: 0;">Result</label>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button class="btn-key-copy" onclick="copykey_Output()" title="Copy key">
+                        <i class="fa-solid fa-key"></i>
+                    </button>
+                    <button class="btn-copy" onclick="copyOutput()" title="Copy text">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                    <button class="btn-swap" onclick="swapText()" title="Swap text">
+                        <i class="fa-solid fa-right-left"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <textarea id="outputText" class="result-textarea" readonly placeholder="..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorBanner" class="error-banner"></div>
+
+    <script src="main.js"></script>
+    <script src="func.js"></script>
+</body>
+</html>
