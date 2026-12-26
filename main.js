@@ -1,57 +1,21 @@
-/* 
-   ========================================
-    V L E N T A R ' S   C I P H E R   v2.4
-   ========================================
-   
-   P.s Unbreakeble 8-digit-key UA/EN condition. Limit, Double-terc & repeat checker
-   Created on 2026-11-01
-   
-   ==========================================
-   Description
-   Alphabet-table (UA)
-   А  Б  В   Г  Ґ  Д  Е  Є  Ж  З  И  І
-   00 01 02 03 04 05 06 07 08 09 10 11
-
-   Ї   Й  К  Л  М  Н  О  П  Р  С  Т  У
-   12 13 14 15 16 17 18 19 20 21 22 23
-
-   Ф  Х  Ц  Ч   Ш  Щ  Ь  Ю  Я  0  1  2
-   24 25 26 27 28 29 30 31 32 33 34 35
-
-   3  4  5  6   7  8  9  !  ?  %  $ SPACE 
-   36 37 38 39 40 41 42 43 44 45 46 47
-   
-   ==========================================
-   Alphabet-table (EN)
-   
-   A  B  C  D  E  F  G  H  I  J  K
-   00 01 02 03 04 05 06 07 08 09 10
-   
-   L  M  N  O  P  Q  R  S  T  U
-   11 12 13 14 15 16 17 18 19 20
-   
-   V  W  X  Y  Z  0  1  2  3  4
-   21 22 23 24 25 26 27 28 29 30
-   
-   5  6  7  8  9  !  ?  %  $  SPACE 
-   31 32 33 34 35 36 37 38 39 40
-*/
-
+// === Main func ===
 let vlentarCipher = (messageInput, keyInput, modeInput, langInput) => {
-    let lang = langInput || "UKR";
-    let alpha = (lang === "UKR") 
-        ? "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ0123456789!?%$ " 
+    const real_alpha = "0123456789abcdefghijklmnopqrstuvwxyz";
+    const lang = langInput || "UKR";
+    const alpha = (lang === "UKR")
+        ? "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ0123456789!?%$ "
         : "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?%$ ";
 
     const distance = alpha.length;
     const array = [];
-    let m = messageInput.toUpperCase();
+    const m = (messageInput || "").toUpperCase();
     let last_letter = "";
     let row_l = 1;
     let row_l_count = 0;
 
-    let mode = modeInput.toUpperCase();
-    if (mode !== "E" && mode !== "D") {
+    // Choose mode
+    const mode = (modeInput || "").toUpperCase();
+    if (mode !== "E" && mode !== "Е" && mode !== "D" && mode !== "В") {
         throw new Error("Wrong mode !");
     }
 
@@ -59,21 +23,30 @@ let vlentarCipher = (messageInput, keyInput, modeInput, langInput) => {
         throw new Error("Minimum 3 symbols!");
     }
 
-    window.key = keyInput;
-    if (!window.key || window.key.length !== 8 || isNaN(Number(window.key))) {
+    const key = (keyInput || "").trim().toLowerCase();
+    if (key.length !== 8) {
         throw new Error("Key must have length 8 symbols!");
     }
 
+    // Change number to code
+    const start_code = [];
+    for (const ch of key) {
+        const idx = real_alpha.indexOf(ch);
+        if (idx === -1) {
+            throw new Error("Key must contain only 0-9 and a-z!");
+        }
+        start_code.push(idx);
+    }
+
     // Palindrome code
-    const start_code = key.split('').map(Number);
-    let reverted = [...start_code].reverse();
-    reverted.shift(); 
+    const reverted = [...start_code].reverse();
+    reverted.shift();
     reverted.pop();
     const Palindrom_code = start_code.concat(reverted);
 
     // Main program
     for (let d = 0; d < m.length; d++) {
-        let s = m[d];
+        const s = m[d];
 
         // Terc & double-terc check
         if (s === last_letter) {
@@ -90,18 +63,18 @@ let vlentarCipher = (messageInput, keyInput, modeInput, langInput) => {
         } else {
             row_l = 1;
         }
-        last_letter = s; 
+        last_letter = s;
 
-        let index = alpha.indexOf(s);
+        const index = alpha.indexOf(s);
         if (index === -1) {
+            array.push(s);
             continue;
         }
 
-        let k = Palindrom_code[d % Palindrom_code.length]; 
+        const k = Palindrom_code[d % Palindrom_code.length];
 
-        // E / D
         if (mode === "E" || mode === "Е") {
-            let new_Symbol = (index + k) % distance;
+            const new_Symbol = (index + k) % distance;
             array.push(alpha[new_Symbol]);
         } else if (mode === "D" || mode === "В") {
             let new_Symbol = (index - k) % distance;

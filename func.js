@@ -24,8 +24,18 @@ let runCipher = () => {
 }
 
 // Generate random key
+const real_alpha = [0,1,2,3,4,5,6,7,8,9,"a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
+
 let generateRandomKey = () => {
-    const random_Key = Math.ceil(10000000 + Math.random() * 90000000).toString();
+    const indices = [];
+    let chars;
+    let random_Key;
+    for (let i = 0; i < 8; i++) {
+	    let a = Math.floor(Math.random() * real_alpha.length);
+	    indices.push(a);
+        chars = indices.map((i) => real_alpha[i]);
+        random_Key = chars.join("").toLowerCase();
+    }
     document.getElementById('secretKey').value = random_Key;
     runCipher();
 }
