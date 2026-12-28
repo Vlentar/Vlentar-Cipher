@@ -1,3 +1,9 @@
+<!--
+  ========================================
+    V L E N T A R ' S C I P H E R v2.5
+  ========================================
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,10 +26,10 @@
             <!-- Main title -->
             <div class="card-head-header" style="margin-bottom: 1.5rem;">Vlentar's Cipher</div>
 
-            <!-- Main title -->
+            <!-- Message -->
             <div class="form-group">
                 <label class="label" for="inputText">Message</label>
-                <textarea id="inputText" placeholder="Input open or cipher text..." oninput="runCipher()"></textarea>
+                <textarea id="inputText" placeholder="Input open or cipher text..."></textarea>
             </div>
     
             <div class="form-row">
@@ -36,7 +42,7 @@
                         <i class="fa-solid fa-dice"></i>
                     </button>
                 </div>
-                <input type="text" id="secretKey" value="10022006" maxlength="8" oninput="runCipher()">
+                <input type="text" id="secretKey" value="10022006" maxlength="8">
             </div>
     
                 <!-- Language -->
@@ -48,7 +54,7 @@
                     <div id="langBox" class="clickable-selector" onclick="langChanger()">Українська (UKR)</div>
                 </div>
     
-                <!-- Mode (ENG / UKR) -->
+                <!-- Mode -->
                 <div class="form-group">
                     <div style="margin-bottom: 0.5rem;">
                         <label class="label" style="margin-bottom: 0;">Mode</label>
@@ -61,8 +67,7 @@
     
         <!-- Right-side -->
         <div class="card">
-            <div class="card-header"
-                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+            <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
                 <label class="label label-result" for="outputText" style="margin-bottom: 0;">Result</label>
                 <div style="display: flex; gap: 0.5rem; align-items: center;">
                     <button class="btn-key-copy" onclick="copykey_Output()" title="Copy key">
@@ -76,8 +81,13 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Symbols counter -->
             <div class="form-group" style="margin-bottom: 0;">
                 <textarea id="outputText" class="result-textarea" readonly placeholder="..."></textarea>
+                <div class="output-meta">
+                    <span id="charCount" class="char-counter"></span>
+                </div>
             </div>
         </div>
     </div>

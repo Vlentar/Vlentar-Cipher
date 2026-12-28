@@ -1,53 +1,66 @@
+/* 
+   ========================================
+    V L E N T A R ' S   C I P H E R   v2.5
+   ========================================
+   Functional JS-File
+*/
+
+const real_alpha = [0,1,2,3,4,5,6,7,8,9,"a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
+const output_El = document.getElementById('outputText');
+const counterEl = document.getElementById('charCount');
+
 // Runer
 let runCipher = () => {
+    clearLoading();
     hideError();
-    const message = document.getElementById('inputText').value;
+
+    const m = document.getElementById('inputText').value;
     const key = document.getElementById('secretKey').value.trim();
     const mode = document.getElementById('modeSelect').value;
     const lang = document.getElementById('langSelect').value;
 
-    if (!message) {
-        document.getElementById('outputText').value = '';
+    if (!m) {
+        if (output_El) output_El.value = '';
         return;
-     }
+    }
 
     try {
-        if (typeof vlentarCipher !== 'function') {
+        if (typeof VCipher !== 'function') {
             throw new Error("Function not found !");
         }
-        const result = vlentarCipher(message, key, mode, lang);
-        document.getElementById('outputText').value = result;
-        } catch (err) {
-        showError(err.message || err);
-        document.getElementById('outputText').value = '';
+        const result = VCipher(m, key, mode, lang);
+        if (output_El) output_El.value = result;
+    } catch (error) {
+        showError(error.message || error);
+        if (output_El) output_El.value = '';
     }
 }
 
 // Generate random key
-const real_alpha = [0,1,2,3,4,5,6,7,8,9,"a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
-
 let generateRandomKey = () => {
-    const indices = [];
-    let chars;
-    let random_Key;
+    const key_array = [];
+    let random_Key = "";
     for (let i = 0; i < 8; i++) {
-	    let a = Math.floor(Math.random() * real_alpha.length);
-	    indices.push(a);
-        chars = indices.map((i) => real_alpha[i]);
-        random_Key = chars.join("").toLowerCase();
+        let a = Math.floor(Math.random() * real_alpha.length);
+        key_array.push(a);
     }
+    random_Key = key_array.map((i) => real_alpha[i]).join("").toLowerCase();
     document.getElementById('secretKey').value = random_Key;
-    runCipher();
+
+    // return origin
+    clearLoading();
+    hideError();
+    if (output_El) output_El.value = '';
 }
 
 // Swapper
 let swapText = () => {
-    const outputVal = document.getElementById('outputText').value;
-    if (outputVal) {
-        document.getElementById('inputText').value = outputVal;
+    const output_Value = document.getElementById('outputText').value;
+    if (output_Value) {
+        document.getElementById('inputText').value = output_Value;
         const modeSelect = document.getElementById('modeSelect');
         modeSelect.value = modeSelect.value === 'E' ? 'D' : 'E';
-        runCipher();
+        runCipherNow();
     }
 }
 
@@ -63,52 +76,169 @@ let copyOutput = () => {
 let copykey_Output = () => {
     const keyInput = document.getElementById('secretKey');
     if (!keyInput || !keyInput.value) return;
-    console.log("Key was successfully copied:", keyInput.value);
     navigator.clipboard.writeText(keyInput.value);
 }
 
 // Lang & mode changer
 let langChanger = () => {
-    const hiddenInput = document.getElementById('langSelect');
+    const langInput = document.getElementById('langSelect');
     const box = document.getElementById('langBox');
             
-    if (hiddenInput.value === 'UKR') {
-        hiddenInput.value = 'EN';
+    if (langInput.value === 'UKR') {
+        langInput.value = 'EN';
         box.innerText = 'English (EN)';
     } else {
-        hiddenInput.value = 'UKR';
+        langInput.value = 'UKR';
         box.innerText = 'Українська (UKR)';
     }
-    runCipher();
+    runCipherNow();
 }
 
 let modeChanger = () => {
-    const hiddenInput = document.getElementById('modeSelect');
+    const modeInput = document.getElementById('modeSelect');
     const box = document.getElementById('modeBox');
     box.style.backgroundColor = '#830000';        
 
-    if (hiddenInput.value === 'E') {
-        hiddenInput.value = 'D';
+    if (modeInput.value === 'E') {
+        modeInput.value = 'D';
         box.innerText = 'Decrypt (D)';
         box.style.backgroundColor = '#73a1ff';
     } else {
-        hiddenInput.value = 'E';
+        modeInput.value = 'E';
         box.innerText = 'Encrypt (E)';
         box.style.backgroundColor = '#ff1173';
     }
-    runCipher();
+    runCipherNow();
+}
+
+// Count symbols
+function symbol_Count() {
+    const inputEl = document.getElementById('inputText');
+    if (!inputEl || !counterEl) return;
+    
+    const len = inputEl.value.length;
+    if (len === 1) {
+        counterEl.textContent = "1 symbol";
+    } else {
+        counterEl.textContent = `${len} symbols`;
+    }
 }
 
 // Errors
-let showError = (msg) => {
+let showError = (Emessage) => {
     const banner = document.getElementById('errorBanner');
-    banner.innerText = msg;
+    if (!banner) return;
+    banner.innerText = Emessage;
     banner.style.display = 'block';
+    counterEl.textContent = `0 symbols`;
 }
 
 let hideError = () => {
     const banner = document.getElementById('errorBanner');
+    if (!banner) return;
     banner.style.display = 'none';
 }
 
-window.onload = runCipher;
+
+// === Loading && Timeout ===
+let timer = 0;
+let timer_type = [];
+
+// Loading
+function LoadingText(text) {
+    if (!output_El) return;
+    output_El.value = text;
+}
+
+function clearLoading() {
+    clearTimeout(timer);
+    timer = 0;
+    timer_type.forEach((time) => clearTimeout(time));
+    timer_type = [];
+}
+
+// setTimeOut
+function setTimeOut(d = 4000) {
+    clearLoading();
+    hideError();
+    LoadingText('? ? ?');
+
+    if (d > 1000) {
+        timer_type.push(setTimeout(() => LoadingText('. ? ?'), 1000));
+    }
+    
+    if (d > 2000) {
+        timer_type.push(setTimeout(() => LoadingText('. . ?'), 2000));
+    }
+
+    if (d > 3000) {
+        timer_type.push(setTimeout(() => LoadingText('. . .'), 3000));
+    }
+
+    timer = setTimeout(() => {runCipher()}, d);
+}
+
+function runCipherNow() {
+    clearLoading();
+    runCipher();
+}
+
+// bind Enter-key
+function binds() {
+    const input_El = document.getElementById('inputText');
+    const key_El = document.getElementById('secretKey');
+
+    // Start process (E)
+    if (input_El) {
+        input_El.addEventListener('input', () => {
+            if (typeof symbol_Count === 'function') symbol_Count();
+        })
+
+        input_El.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                setTimeOut(4000);
+            }
+        })
+    }
+
+    if (key_El) {
+        key_El.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                setTimeOut(4000);
+            }
+        })
+    }
+
+
+    // Randomize ? enter (R)
+    document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        const active = document.activeElement;
+        const isTyping = active && (
+            active.tagName === 'TEXTAREA' ||
+            active.tagName === 'INPUT' ||
+            active.isContentEditable
+        );
+        if (isTyping) return;
+
+        if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
+            e.preventDefault();
+            generateRandomKey();
+            return;
+        }
+
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            setTimeOut(4000);
+        }
+    })
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    binds();
+    if (typeof symbol_Count === 'function') symbol_Count();
+    runCipherNow();
+})

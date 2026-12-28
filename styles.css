@@ -1,6 +1,6 @@
 /* 
    ========================================
-    V L E N T A R ' S   C I P H E R   v2.4
+    V L E N T A R ' S   C I P H E R   v2.5
    ========================================
    Styles CSS
 */
@@ -55,7 +55,7 @@ body {
     align-items: stretch;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 750px) {
     .container {
         grid-template-columns: 1fr;
     }
@@ -91,7 +91,9 @@ body {
     justify-content: center;
 }
 
+
 /* Typography & Form Elements */
+
 .label {
     font-size: 1.2rem;
     font-weight: 700;
@@ -133,7 +135,7 @@ textarea, input, select {
 
 textarea {
     resize: none;
-    height: 170px;
+    height: 200px;
 }
 
 textarea::placeholder, input::placeholder {
@@ -148,6 +150,18 @@ textarea:focus, input:focus, select:focus {
 .result-textarea {
     color: var(--emerald-accent);
     height: 350px;
+}
+
+.output-meta {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.char-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
 /* Button "Swap" */
